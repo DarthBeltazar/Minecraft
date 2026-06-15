@@ -27,7 +27,7 @@ public class Scene {
         }
         for (int i = 0; i < polygons.length; i++) {
             if (polygons[i].visible) {
-                if (polygons[i].localPivot[0] < -0.87f && polygons[i].normalAngle < 1.57f) {
+                if (polygons[i].localPivot[0] < -0.87f && polygons[i].normalAngle > 0) {
                     numberOfVisiblePolygons++;
                 }
             }
@@ -36,7 +36,7 @@ public class Scene {
         numberOfVisiblePolygons = 0;
         for (int i = 0; i < polygons.length; i++) {
             if (polygons[i].visible) {
-                if (polygons[i].localPivot[0] < -0.87f && polygons[i].normalAngle < 1.57f) {
+                if (polygons[i].localPivot[0] < -0.87f && polygons[i].normalAngle > 0) {
                     visiblePolygons[numberOfVisiblePolygons] = polygons[i];
                     numberOfVisiblePolygons++;
                 }
@@ -78,6 +78,7 @@ public class Scene {
             polygon.calculateLocalVerticles(camera.cameraPosition, camera.cameraRotation);
             polygon.calculateDistance();
             polygon.calculatePolygon2D();
+            polygon.calculateColor();
         }
         //Сортировка полигонов по расстоянию
         Arrays.sort(visiblePolygons, new Comparator<Polygon3D>() {

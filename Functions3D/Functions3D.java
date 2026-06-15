@@ -87,7 +87,7 @@ public abstract class Functions3D {
         //Угол между векторами
         float[] vector1Local = coordDiff(vectorPos2, vectorPos1);
         float[] vector2Local = coordDiff(vector2Pos2, vector2Pos1);
-        return (float) Math.acos((vector1Local[0] * vector2Local[0] + vector1Local[1] * vector2Local[1]
-                + vector1Local[2] * vector2Local[2]) / (vectorLength(vector2Local) * vectorLength(vector2Local)));
+        return (float) (vector1Local[0] * vector2Local[0] + vector1Local[1] * vector2Local[1]
+                + vector1Local[2] * vector2Local[2]) / (vectorLength(vector1Local) * vectorLength(vector2Local));
     }
 }

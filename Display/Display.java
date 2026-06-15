@@ -47,12 +47,12 @@ public class Display extends JPanel {
         Graphics g = window.getGraphics();
         Image image = new BufferedImage(WIDTH, HEIGHT, BufferedImage.TYPE_INT_RGB);
         Graphics g2 = image.getGraphics();
-        g2.setColor(Color.LIGHT_GRAY);
+        g2.setColor(Color.BLUE);
         g2.fillRect(0, 0, WIDTH, HEIGHT);
         for(Polygon3D polygon3D : polygons3D) {
             polynumber++;
             try {
-                g2.setColor(polygon3D.color);
+                g2.setColor(polygon3D.visibleColor);
             }
             catch (Exception e){
                 System.out.println("Polygon has no color");

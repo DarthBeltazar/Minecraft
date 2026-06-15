@@ -13,6 +13,7 @@ public class Polygon3D{
     public boolean visible = true;
     public Polygon polygon2D;
     public Color color;
+    public Color visibleColor;
 
     public Polygon3D(float[][] vertices, Color color, float[] pivot) {
         this.vertices = vertices;
@@ -106,5 +107,16 @@ public class Polygon3D{
             polygonsY[j] = (int) screenCoordF[1];
         }
         this.polygon2D = new Polygon(polygonsX, polygonsY, 3);
+    }
+
+    public void calculateColor(){
+        int red = this.color.getRed();
+        int green = this.color.getGreen();
+        int blue = this.color.getBlue();
+        float k = (float) Math.pow(this.normalAngle, 0.45f);
+        red = (int) (red * (this.normalAngle));
+        green = (int) (green * (this.normalAngle));
+        blue = (int) (blue * (this.normalAngle));
+        this.visibleColor = new Color(red, green, blue);
     }
 }

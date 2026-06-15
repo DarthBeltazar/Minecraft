@@ -9,17 +9,23 @@ public abstract class PerlinNoise {
 
     public static int getNoise(long x, long y){
         //Возвращает значение шума Перлина на данных координатах
-        int result;
+        float result;
         smooth = 128;
         bound = 64;
         result = get(x, y);
         smooth = 32;
         bound = 16;
         result += get(x, y);
-        return result;
+        smooth = 16;
+        bound = 8;
+        result += get(x, y);
+        smooth = 8;
+        bound = 4;
+        result += get(x, y);
+        return (int) result;
     }
 
-    public static int get(long x, long y) {
+    public static float get(long x, long y) {
         //Возвращает сглаженный шум
         int[][] smoothPoints = new int[4][2];
         smoothPoints[0][0] = (int) Math.floor(x / smooth);
@@ -42,7 +48,7 @@ public abstract class PerlinNoise {
         float xValue = x / smooth - smoothPoints[0][0];
         float yValue = y / smooth - smoothPoints[0][1];
 
-        int noise = (int) interpolate(interpolate(randomValues[0], randomValues[2], yValue), interpolate(randomValues[1], randomValues[3], yValue), xValue);
+        float noise = interpolate(interpolate(randomValues[0], randomValues[2], yValue), interpolate(randomValues[1], randomValues[3], yValue), xValue);
         return noise;
     }
 
@@ -59,6 +65,6 @@ public abstract class PerlinNoise {
 
     private static float interpolate(float from, float to, float value){
         //Интерполяция
-        return (float) (from + (to - from) * (1 - Math.cos(value * 3.14159265358973f)) / 2);
+        return (float) (from + (to - from) * (1 - Math.cos(value * Math.PI)) / 2) +2;
     }
 }
